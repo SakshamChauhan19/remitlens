@@ -17,9 +17,9 @@
   body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(1200px 800px at 50% 38%,#0d3272 0%,#071f4d 45%,var(--bg) 100%);color:var(--ink);overflow-x:hidden}
   a{color:var(--blue);text-decoration:none;font-weight:650}
   #galaxy{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-  /* One-dollar note in the background, behind the centre $ sign and the name */
+  /* Reverse of one-dollar note (pyramid eye) behind centre $ sign and name */
   .billbg{position:fixed;top:50%;left:50%;transform:translate(-50%,-56%);width:min(1140px,97vw);height:64vh;z-index:0;pointer-events:none;
-    background:url('https://upload.wikimedia.org/wikipedia/commons/2/23/US_one_dollar_bill%2C_obverse%2C_series_2009.jpg') center top/contain no-repeat;
+    background:url('https://upload.wikimedia.org/wikipedia/commons/9/96/US_one_dollar_bill%2C_reverse%2C_series_2009.jpg') center top/contain no-repeat;
     opacity:.52;filter:saturate(.75) brightness(.72) contrast(1.05);
     -webkit-mask-image:radial-gradient(ellipse 72% 88% at 50% 42%,#000 55%,transparent 98%);
             mask-image:radial-gradient(ellipse 72% 88% at 50% 42%,#000 55%,transparent 98%);
@@ -41,7 +41,7 @@
 
   /* ---------- Astra-style hero ---------- */
   .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:110px 0 70px}
-  .hero-names{display:flex;align-items:center;justify-content:center;gap:.28em;width:100%;pointer-events:none;text-align:center}
+  .hero-names{position:absolute;top:50%;left:0;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:.28em;width:100%;pointer-events:none;text-align:center;z-index:3}
   .hero-names .word{font-size:clamp(54px,9.5vw,132px);font-weight:560;letter-spacing:-.035em;line-height:1;color:#fff;text-shadow:0 4px 34px rgba(0,0,0,.85),0 0 26px rgba(140,195,255,.35)}
   /* Slow reveal of the name over the dollar sign */
   .hero-names .word.left{animation:fromLeft 6s cubic-bezier(.16,.84,.24,1) .7s both}
@@ -52,8 +52,8 @@
   .replay:hover{background:rgba(25,55,110,.8)}
   .hero-sub{max-width:680px;margin:34px auto 0;text-align:center;color:#cfe2ff;font-size:clamp(16px,2vw,20px);line-height:1.6;text-shadow:0 2px 18px rgba(0,0,0,.8)}
   .hero-sub b{color:#fff}
-  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34vh}
-  .trust{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:22px;color:#9db8dc;font-size:13.5px}
+  .hero-actions{position:absolute;left:0;right:0;bottom:11vh;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .trust{position:absolute;left:0;right:0;bottom:6.5vh;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;color:#9db8dc;font-size:13.5px}
   .scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);text-align:center;color:#bcd6ff;font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
   .scroll-cue .line{width:1px;height:44px;margin:10px auto 0;background:linear-gradient(180deg,rgba(190,220,255,.9),transparent);animation:cue 2.2s ease-in-out infinite}
   @keyframes cue{0%,100%{transform:scaleY(.55);opacity:.4}50%{transform:scaleY(1);opacity:1}}
@@ -416,7 +416,7 @@
   }
 
   function build(){
-    DPR = Math.min(window.devicePixelRatio||1, 1.5);
+    DPR = Math.min(window.devicePixelRatio||1, 1.25);
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = W*DPR; canvas.height = H*DPR;
     canvas.style.width = W+'px'; canvas.style.height = H+'px';
@@ -425,7 +425,7 @@
     unit = Math.min(H*0.40, W*0.30);       // $ height = 2.4 * unit
 
     const mobile = W < 720;
-    const COUNT = reduced ? 900 : (mobile ? 1700 : 3400);
+    const COUNT = reduced ? 700 : (mobile ? 1200 : 2100);
     particles = [];
     for(let i=0;i<COUNT;i++){
       const target = dollarPoint();
@@ -440,7 +440,7 @@
         // opening cloud: diffuse ellipse, 15-85% width, 15-75% height
         sx: W*(0.15+rand()*0.70), sy: H*(0.15+rand()*0.60),
         dx: rand()*W, dy: rand()*H,
-        sym: (i % 14 === 0) ? CURRENCIES[Math.floor(rand()*CURRENCIES.length)] : null,
+        sym: (i % 12 === 0) ? CURRENCIES[Math.floor(rand()*CURRENCIES.length)] : null,
         symSize: 8 + rand()*10, symRot: (rand()-0.5)*0.5,
         delay: rand()*0.5,
         twinkle: rand()*Math.PI*2,
@@ -449,7 +449,7 @@
       });
     }
     bgStars = [];
-    const BG = mobile ? 90 : 180;
+    const BG = mobile ? 60 : 110;
     for(let i=0;i<BG;i++){
       bgStars.push({x:rand()*W, y:rand()*H, s:0.3+rand()*1.0,
         a:0.12+rand()*0.5, tw:rand()*Math.PI*2, sp:0.4+rand()*1.1,
@@ -525,7 +525,7 @@
                   *(1-scrollDim*0.25)*(1-spread*0.88)*DOLLAR_BRIGHTNESS;
       ctx.globalAlpha = Math.min(1,alpha);
       const r = p.size*soft*depthScale*(0.75+0.45*scale);
-      const d = r*7;
+      const d = r*5;
       ctx.drawImage(dotSprite(p.color), x-d/2, y-d/2, d, d);
       if(p.sym && spread>0.03){
         // scrolling down: the $ breaks into small glowing currency symbols
