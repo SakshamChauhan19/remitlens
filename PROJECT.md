@@ -1,5 +1,5 @@
 # RemitLens — Project Brief
-Started: 23 Dec 2026 | Owner: Niva (Saksham Chauhan)
+Started: 23 Dec 2026 | Owner: Saksham Chauhan
 
 ## One line
 RemitLens shows Indian freelancers, students and families the *true* cost of sending or receiving money across borders — fee + hidden exchange-rate margin + tax/documents — and tells them which route gives them the most rupees, before they transfer.

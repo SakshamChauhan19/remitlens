@@ -55,4 +55,4 @@ Comparison, calculation, document tracking and redirection do not require an RBI
 
 ## Built by
 
-Niva (Saksham Chauhan) — first-year B.Tech CSE (AI & ML), Mirai School of Technology.
+Saksham Chauhan — first-year B.Tech CSE (AI & ML), Mirai School of Technology.
