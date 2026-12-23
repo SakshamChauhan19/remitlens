@@ -41,7 +41,7 @@
 
   /* ---------- Astra-style hero ---------- */
   .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:110px 0 70px}
-  .hero-names{position:absolute;top:50%;left:0;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:.28em;width:100%;pointer-events:none;text-align:center;z-index:3}
+  .hero-names{position:absolute;top:46%;left:0;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:.28em;width:100%;pointer-events:none;text-align:center;z-index:3}
   .hero-names .word{font-size:clamp(66px,11.5vw,158px);font-weight:560;letter-spacing:-.035em;line-height:1;color:#fff;text-shadow:0 4px 34px rgba(0,0,0,.85),0 0 26px rgba(140,195,255,.35)}
   /* Slow reveal of the name over the dollar sign */
   .hero-names .word.left{animation:fromLeft 5s cubic-bezier(.16,.84,.24,1) 2.4s both}
@@ -143,7 +143,7 @@
 <main>
   <!-- First screen: Remit + Lens with the galaxy forming between them -->
   <div class="hero wrap">
-    <div class="hero-names fade-up" aria-label="RemitLens">
+    <div class="hero-names" aria-label="RemitLens">
       <div class="word left" id="wordLeft">Remit</div>
       <div class="word right" id="wordRight">Lens</div>
     </div>
