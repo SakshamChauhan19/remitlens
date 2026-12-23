@@ -1,6 +1,8 @@
 # RemitLens
 
-**See the true cost of foreign payments.**
+**See the true cost of every foreign payment.**
+
+Founder: **Saksham Chauhan** · Live: https://sakshamchauhan19.github.io/remitlens/ · Roadmap: [ROADMAP.md](ROADMAP.md)
 
 RemitLens helps Indian freelancers understand what they will actually receive when a foreign client pays them — provider fee, hidden exchange-rate margin, GST on fees, delivery time and FIRA/FIRC document status — before they choose a payment route.
 
