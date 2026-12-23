@@ -53,6 +53,13 @@
   @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
   section{padding:64px 0}
+  .imggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+  .imgcard{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:250px;box-shadow:var(--shadow)}
+  .imgcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.92)}
+  .imgcard figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(180deg,transparent,rgba(2,13,38,.92));color:#eaf4ff}
+  .imgcard figcaption b{display:block;font-size:17px;margin-bottom:4px}
+  .imgcard figcaption span{color:#bcd6f5;font-size:14px;line-height:1.45}
+  @media(max-width:820px){.imggrid{grid-template-columns:1fr}}
   .eyebrow{display:inline-block;border:1px solid var(--line);background:rgba(20,45,90,.45);color:#cfe6ff;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:700}
   h2{font-size:clamp(32px,4.6vw,52px);letter-spacing:-.04em;margin:16px 0 10px;color:#fff}
   h2 span{color:var(--blue)}
@@ -149,6 +156,28 @@
       <div class="card stat"><div class="num" id="heroMid">—</div><p>Mid-market value of the example payment below, before any provider takes a cut.</p></div>
       <div class="card stat"><div class="num" id="heroBest">₹91,000+</div><p>What the best route in the comparison can put in your bank for the same payment.</p></div>
       <div class="card stat"><div class="num">FIRA</div><p>The document that proves your foreign income. RemitLens tracks it for every payment.</p></div>
+    </div>
+  </section>
+
+
+  <section id="stories">
+    <div class="wrap">
+      <div class="eyebrow">Who RemitLens is for</div>
+      <h2>Real people. Real foreign payments.</h2>
+      <div class="imggrid">
+        <figure class="imgcard">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="Freelancers working together on laptops" loading="lazy">
+          <figcaption><b>Freelancers &amp; creators</b><span>Getting paid by foreign clients without losing thousands in hidden exchange-rate margins.</span></figcaption>
+        </figure>
+        <figure class="imgcard">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80" alt="Calculator and documents for taxes" loading="lazy">
+          <figcaption><b>Documents sorted</b><span>FIRA/e-FIRC tracked for every payment, so GST and tax time stays painless.</span></figcaption>
+        </figure>
+        <figure class="imgcard">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80" alt="Students studying together at university" loading="lazy">
+          <figcaption><b>Students going abroad</b><span>Tuition and living-cost transfers planned with the true cost visible upfront.</span></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -305,7 +334,8 @@
   let start = performance.now();
   let rotOffset=0, tiltOffset=0, dragging=false, lastX=0, lastY=0;
   let scrollDim=0, disperse=0, disperseTarget=0;
-  const DOLLAR_BRIGHTNESS = 0.72;  // $ sign brightness (1 = full)
+  const DOLLAR_BRIGHTNESS = 0.72;
+  const CURRENCIES = ['₹','$','€','£','¥','A$','د.إ','₽','₩','R$'];  // $ sign brightness (1 = full)
 
   // RemitLens palette: blue dollar sign on navy — our own identity
   function pickColor(r){
@@ -371,6 +401,8 @@
         // opening cloud: diffuse ellipse, 15-85% width, 15-75% height
         sx: W*(0.15+rand()*0.70), sy: H*(0.15+rand()*0.60),
         dx: rand()*W, dy: rand()*H,
+        sym: (i % 16 === 0) ? CURRENCIES[Math.floor(rand()*CURRENCIES.length)] : null,
+        symSize: 13 + rand()*19, symRot: (rand()-0.5)*0.5,
         delay: rand()*0.5,
         twinkle: rand()*Math.PI*2,
         twinkleSpeed: 0.5+rand()*1.6,
@@ -451,12 +483,25 @@
       const tw = 0.74+0.26*Math.sin(elapsed*p.twinkleSpeed+p.twinkle);
       const soft = 1 + (1-local)*1.7;      // larger/softer in the cloud phase
       const alpha = fadeIn*tw*(0.30+0.70*local)*(0.55+0.45*((p.depth+1)/2))
-                  *(1-scrollDim*0.25)*(1-spread*0.30)*DOLLAR_BRIGHTNESS;
+                  *(1-scrollDim*0.25)*(1-spread*0.88)*DOLLAR_BRIGHTNESS;
       ctx.globalAlpha = Math.min(1,alpha);
       ctx.fillStyle = p.color;
       const r = p.size*soft*depthScale*(0.75+0.45*scale);
       ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
-      if(p.size>2.6 && local>0.55){
+      if(p.sym && spread>0.03){
+        // scrolling down: the $ breaks into currency symbols, not dots
+        const floatY = Math.sin(elapsed*0.8+p.drift)*6;
+        ctx.save();
+        ctx.translate(x, y+floatY);
+        ctx.rotate(p.symRot*Math.sin(elapsed*0.4+p.drift));
+        ctx.font = '700 '+(p.symSize*(0.6+0.4*spread))+'px Inter,system-ui,sans-serif';
+        ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.globalAlpha = Math.min(0.85, spread*0.9)*tw;
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.sym,0,0);
+        ctx.restore();
+      }
+      if(p.size>2.6 && local>0.55 && spread<0.4){
         ctx.globalAlpha = alpha*0.15;
         ctx.beginPath(); ctx.arc(x,y,r*3.6,0,Math.PI*2); ctx.fill();
       }
