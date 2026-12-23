@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RemitLens — See the true cost of foreign payments</title>
 <meta name="description" content="RemitLens shows Indian freelancers the true cost of foreign payments — hidden exchange-rate margins, fees, GST and FIRA/FIRC documents, compared in one place.">
@@ -256,7 +259,7 @@
           </div>
           <div class="best" id="bestBox"></div>
           <div id="providers"></div>
-          <div class="notice"><b>Important:</b> RemitLens is a comparison and document-tracking prototype. It does not hold, transfer or convert money. Final fee, rate, delivery time and FIRA/FIRC availability must be confirmed on the licensed provider’s live quote.</div>
+          <div class="notice"><b>Important:</b> RemitLens is a comparison and document-tracking tool. It does not hold, transfer or convert money. Final fee, rate, delivery time and FIRA/FIRC availability must be confirmed on the licensed provider’s live quote.</div>
         </div>
 
         <div class="explain" style="margin-top:20px">
@@ -317,7 +320,7 @@
     <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:24px" id="waitlistCard">
       <div>
         <h2 style="margin-top:0">Join the early waitlist</h2>
-        <p class="section-sub">We are validating RemitLens with Indian freelancers first. Tell us who you are; prototype data stays in your browser.</p>
+        <p class="section-sub">We are validating RemitLens with Indian freelancers first. Tell us who you are and we will email you when new features open.</p>
       </div>
       <div>
         <label for="wlName">Name</label><input id="wlName" placeholder="Your name">
@@ -334,8 +337,9 @@
 
 <footer>
   <div class="wrap">
-    <b style="color:#fff">RemitLens prototype</b> · © 2026 Saksham Chauhan · All rights reserved · Comparison, documents and alerts only — no money held or transferred.<br>
-    Provider names belong to their owners. Fees/rates shown are illustrative prototype estimates, not live quotes or financial advice. Confirm live pricing, eligibility, purpose code and tax treatment with the licensed provider and your CA.
+    <b style="color:#fff">RemitLens</b> · Founded by Saksham Chauhan · Comparison, documents and alerts only — no money held or transferred.<br>
+    Provider names belong to their owners. Fees/rates shown are illustrative estimates, not live quotes or financial advice. Confirm live pricing, eligibility, purpose code and tax treatment with the licensed provider and your CA.<br>
+    <span style="color:#dcecff">© 2026 Saksham Chauhan. All rights reserved. No copying, modification or commercial use without prior written permission.</span>
   </div>
 </footer>
 
@@ -746,7 +750,7 @@ document.getElementById('joinWaitlist').addEventListener('click', ()=>{
       .then(()=>{ box.innerHTML = `<b>You're on the list, ${escapeHtml(name)}.</b><br>We will email you when RemitLens opens.`; })
       .catch(()=>{ box.innerHTML = `<b>You're on the list, ${escapeHtml(name)}.</b>`; });
   } else {
-    box.innerHTML = `<b>You're on the list, ${escapeHtml(name)}.</b><br>Prototype note: saved in your browser until the waitlist inbox is activated.`;
+    box.innerHTML = `<b>You're on the list, ${escapeHtml(name)}.</b><br>We will email you when RemitLens opens new features.`;
   }
 });
 
