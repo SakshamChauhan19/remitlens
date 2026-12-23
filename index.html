@@ -306,6 +306,7 @@
   let start = performance.now();
   let rotOffset=0, tiltOffset=0, dragging=false, lastX=0, lastY=0;
   let scrollDim=0;
+  const DOLLAR_BRIGHTNESS = 0.52;  // $ sign brightness (1 = full)
 
   // Astra palette: white + icy blue, with ~17% warm peach/orange stars
   function pickColor(r){
@@ -406,9 +407,9 @@
     // soft bloom behind the $ centre
     const coreR = Math.min(W,H)*0.36*scale;
     const glow = ctx.createRadialGradient(cx,cy,0,cx,cy,coreR);
-    glow.addColorStop(0,'rgba(235,246,255,'+(0.34*gather*coreDim)+')');
-    glow.addColorStop(0.3,'rgba(170,215,255,'+(0.16*gather*coreDim)+')');
-    glow.addColorStop(0.65,'rgba(100,165,255,'+(0.06*gather*coreDim)+')');
+    glow.addColorStop(0,'rgba(235,246,255,'+(0.34*gather*coreDim*DOLLAR_BRIGHTNESS)+')');
+    glow.addColorStop(0.3,'rgba(170,215,255,'+(0.16*gather*coreDim*DOLLAR_BRIGHTNESS)+')');
+    glow.addColorStop(0.65,'rgba(100,165,255,'+(0.06*gather*coreDim*DOLLAR_BRIGHTNESS)+')');
     glow.addColorStop(1,'rgba(0,0,0,0)');
     ctx.fillStyle = glow;
     ctx.fillRect(cx-coreR,cy-coreR,coreR*2,coreR*2);
@@ -445,7 +446,7 @@
       const tw = 0.74+0.26*Math.sin(elapsed*p.twinkleSpeed+p.twinkle);
       const soft = 1 + (1-local)*1.7;      // larger/softer in the cloud phase
       const alpha = fadeIn*tw*(0.30+0.70*local)*(0.55+0.45*((p.depth+1)/2))
-                  *(1-scrollDim*0.55);
+                  *(1-scrollDim*0.55)*DOLLAR_BRIGHTNESS;
       ctx.globalAlpha = Math.min(1,alpha);
       ctx.fillStyle = p.color;
       const r = p.size*soft*depthScale*(0.75+0.45*scale);
