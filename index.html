@@ -44,18 +44,8 @@
   .hero-names{position:absolute;top:46%;left:0;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:.28em;width:100%;pointer-events:none;text-align:center;z-index:3}
   .hero-names .word{font-size:clamp(66px,11.5vw,158px);font-weight:560;letter-spacing:-.035em;line-height:1;color:#fff;text-shadow:0 4px 34px rgba(0,0,0,.85),0 0 26px rgba(140,195,255,.35)}
   /* Slow reveal of the name over the dollar sign */
-  /* Every letter filled with a different country's currency note */
-  .hero-names .word{filter:drop-shadow(0 4px 22px rgba(0,0,0,.85)) drop-shadow(0 0 18px rgba(140,195,255,.35))}
-  .hero-names .ch{-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;background-size:cover;background-position:center}
-  .hero-names .cur1{background-image:url('https://upload.wikimedia.org/wikipedia/commons/2/2e/India_new_500_INR%2C_MG_series%2C_2016%2C_obverse.jpg')} /* India rupee */
-  .hero-names .cur2{background-image:url('https://upload.wikimedia.org/wikipedia/commons/9/96/US_one_dollar_bill%2C_reverse%2C_series_2009.jpg')} /* USA dollar */
-  .hero-names .cur3{background-image:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Series_F_10000_yen_front.jpg/960px-Series_F_10000_yen_front.jpg')} /* Japan yen */
-  .hero-names .cur4{background-image:url('https://thumb.wikimedia.org/wikipedia/en/thumb/8/8f/Canadian_%24100_note_specimen_-_face.png/800px-Canadian_%24100_note_specimen_-_face.png')} /* Canada dollar */
-  .hero-names .cur5{background-image:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Banknotes_YuanRPC.png/960px-Banknotes_YuanRPC.png')} /* China yuan */
-  .hero-names .cur6{background-image:url('https://thumb.wikimedia.org/wikipedia/en/thumb/8/8b/Bank_of_England_%C2%A350_Series_G_II_obverse.jpg/800px-Bank_of_England_%C2%A350_Series_G_II_obverse.jpg')} /* UK pound */
-  .hero-names .cur7{background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/EUR_100_obverse_(2002_issue).jpg?width=800')} /* Euro */
-  .hero-names .cur8{background-image:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/100dollarnoteaus.jpg/960px-100dollarnoteaus.jpg')} /* Australia dollar */
-  .hero-names .cur9{background-image:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/CHF_Banknotes_9th_series_obverse.png/960px-CHF_Banknotes_9th_series_obverse.png')} /* Swiss franc */
+    /* Plain white name */
+  .hero-names .ch{color:#fff;-webkit-text-fill-color:#fff;background:none}
   .hero-names .word.left{animation:fromLeft 5s cubic-bezier(.16,.84,.24,1) 2.4s both}
   .hero-names .word.right{animation:fromRight 5s cubic-bezier(.16,.84,.24,1) 2.4s both}
   @keyframes fromLeft{0%{opacity:0;transform:translateX(-42vw);filter:blur(12px)}35%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateX(0);filter:blur(0)}}
@@ -394,7 +384,7 @@
     const seg = S_SEGMENTS[Math.min(2, Math.floor(rand()*3))];
     const pt = cubic(seg, rand());
     // stroke thickness: tight core of stars + soft halo of wisps
-    const thick = rand() < 0.78 ? 0.055 : 0.16;
+    const thick = rand() < 0.78 ? 0.085 : 0.20;
     return [pt[0] + gauss()*thick, pt[1] + gauss()*thick];
   }
 
@@ -437,7 +427,7 @@
     unit = Math.min(H*0.40, W*0.30);       // $ height = 2.4 * unit
 
     const mobile = W < 720;
-    const COUNT = reduced ? 900 : (mobile ? 1800 : 3400);
+    const COUNT = reduced ? 1100 : (mobile ? 2400 : 5400);
     particles = [];
     for(let i=0;i<COUNT;i++){
       const target = dollarPoint();
