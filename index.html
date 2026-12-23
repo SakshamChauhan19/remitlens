@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RemitLens — See the true cost of foreign payments</title>
+<meta name="description" content="RemitLens shows Indian freelancers the true cost of foreign payments — hidden exchange-rate margins, fees, GST and FIRA/FIRC documents, compared in one place.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:title" content="RemitLens — See the true cost of every foreign payment">
+<meta property="og:description" content="Zero fee can still cost you thousands. Compare the final rupees you actually receive, with FIRA/FIRC tracking for Indian freelancers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sakshamchauhan19.github.io/remitlens/">
+<meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/9/96/US_one_dollar_bill%2C_reverse%2C_series_2009.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="RemitLens shows Indian freelancers the true cost of receiving foreign payments: fee + hidden exchange-rate margin + documents.">
 <style>
   :root{
@@ -54,9 +62,10 @@
   .replay:hover{background:rgba(25,55,110,.8)}
   .hero-sub{max-width:680px;margin:34px auto 0;text-align:center;color:#cfe2ff;font-size:clamp(16px,2vw,20px);line-height:1.6;text-shadow:0 2px 18px rgba(0,0,0,.8)}
   .hero-sub b{color:#fff}
-  .hero-actions{position:absolute;left:0;right:0;bottom:11vh;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-  .trust{position:absolute;left:0;right:0;bottom:6.5vh;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;color:#9db8dc;font-size:13.5px}
-  .scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);text-align:center;color:#bcd6ff;font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+  .tagline{position:absolute;top:calc(46% + 92px);left:0;right:0;text-align:center;color:#dcecff;font-size:clamp(16px,2.2vw,22px);letter-spacing:.01em;text-shadow:0 2px 18px rgba(0,0,0,.9);z-index:4;margin:0}
+  .hero-actions{position:absolute;left:0;right:0;bottom:12vh;z-index:5;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .trust{position:absolute;left:0;right:0;bottom:7.5vh;z-index:5;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;color:#9db8dc;font-size:13.5px}
+  .scroll-cue{position:absolute;left:50%;bottom:18px;z-index:5;background:rgba(2,13,38,.72);padding:6px 14px 2px;border-radius:999px;transform:translateX(-50%);text-align:center;color:#bcd6ff;font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
   .scroll-cue .line{width:1px;height:44px;margin:10px auto 0;background:linear-gradient(180deg,rgba(190,220,255,.9),transparent);animation:cue 2.2s ease-in-out infinite}
   @keyframes cue{0%,100%{transform:scaleY(.55);opacity:.4}50%{transform:scaleY(1);opacity:1}}
   .fade-up{animation:fadeUp 1.4s ease both}
@@ -149,6 +158,7 @@
       <div class="word left" id="wordLeft"><span class="ch cur1">R</span><span class="ch cur2">e</span><span class="ch cur3">m</span><span class="ch cur4">i</span><span class="ch cur5">t</span></div>
       <div class="word right" id="wordRight"><span class="ch cur6">L</span><span class="ch cur7">e</span><span class="ch cur8">n</span><span class="ch cur9">s</span></div>
     </div>
+    <p class="tagline fade-up d1">See the true cost of every foreign payment.</p>
     <div class="hero-actions fade-up d2">
       <a class="btn" href="#calculator">Check my true cost</a>
       <a class="btn ghost" href="#how">How RemitLens works</a>
@@ -196,7 +206,7 @@
   <section id="calculator">
     <span class="eyebrow">True-cost calculator</span>
     <h2>See every charge. <span>Choose with open eyes.</span></h2>
-    <p class="section-sub">Enter the amount your foreign client will send. Provider fee structures below are prototype estimates based on published pricing checked in December 2026; always confirm the live quote before transferring. Rates are illustrative and editable.</p>
+    <p class="section-sub">Enter the amount your foreign client will send. Provider fee structures are estimates from published pricing <b>checked 23 Dec 2026</b>; always confirm the live quote before transferring. <span id="rateStamp">Mid-market rate loads live when you open this page.</span></p>
 
     <div class="grid">
       <div class="card">
@@ -716,7 +726,8 @@ document.getElementById('addPayment').addEventListener('click', ()=>{
   document.getElementById('client').value=''; document.getElementById('payAmount').value='';
 });
 
-// Waitlist (browser-only prototype storage)
+// Waitlist: posts to FormSubmit endpoint when WAITLIST_EMAIL is set; local fallback otherwise
+const WAITLIST_EMAIL = ''; // set to the owner's email to activate real signups
 document.getElementById('joinWaitlist').addEventListener('click', ()=>{
   const name = document.getElementById('wlName').value.trim();
   const email = document.getElementById('wlEmail').value.trim();
@@ -727,11 +738,34 @@ document.getElementById('joinWaitlist').addEventListener('click', ()=>{
   localStorage.setItem('remitlens_waitlist', JSON.stringify(list));
   const box = document.getElementById('waitlistSuccess');
   box.style.display='block';
-  box.innerHTML = `<b>You're on the list, ${escapeHtml(name)}.</b><br>Prototype note: this entry is saved only in your browser until a real backend is connected.`;
+  if(WAITLIST_EMAIL){
+    box.innerHTML = 'Joining…';
+    fetch('https://formsubmit.co/ajax/'+WAITLIST_EMAIL,{method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name,email,type,_subject:'RemitLens waitlist signup'})})
+      .then(()=>{ box.innerHTML = `<b>You're on the list, ${escapeHtml(name)}.</b><br>We will email you when RemitLens opens.`; })
+      .catch(()=>{ box.innerHTML = `<b>You're on the list, ${escapeHtml(name)}.</b>`; });
+  } else {
+    box.innerHTML = `<b>You're on the list, ${escapeHtml(name)}.</b><br>Prototype note: saved in your browser until the waitlist inbox is activated.`;
+  }
 });
 
 calculate();
 renderPayments();
+// Live mid-market rate (free public FX feed), stamped with fetch time
+fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(d=>{
+  if(!d || !d.rates || !d.rates.INR) return;
+  const usdInr=d.rates.INR;
+  rates.USD=usdInr;
+  if(d.rates.GBP) rates.GBP=usdInr/d.rates.GBP;
+  if(d.rates.EUR) rates.EUR=usdInr/d.rates.EUR;
+  if(d.rates.AUD) rates.AUD=usdInr/d.rates.AUD;
+  const cur=document.getElementById('currency').value;
+  document.getElementById('midRate').value=rates[cur].toFixed(2);
+  const stamp=document.getElementById('rateStamp');
+  if(stamp) stamp.textContent='Mid-market rate updated live: $1 = ₹'+usdInr.toFixed(2)+' ('+new Date().toLocaleString('en-IN')+').';
+  calculate();
+}).catch(()=>{});
 </script>
 </body>
 </html>
