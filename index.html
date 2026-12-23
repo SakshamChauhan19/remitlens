@@ -574,8 +574,11 @@
     disperseTarget = clamp01(window.scrollY/(window.innerHeight*0.85));
     const bill=document.querySelector('.billbg');
     if(bill){
-      bill.style.opacity = String(0.52*(1-disperseTarget));
-      bill.style.transform = 'translate(-50%,-56%) scale('+(1+disperseTarget*0.45)+')';
+      // note lives only on the first slide: spreads out like the $ and vanishes
+      const gone = clamp01(disperseTarget*1.7);
+      bill.style.opacity = String(0.52*(1-gone));
+      bill.style.transform = 'translate(-50%,-56%) scale('+(1+gone*0.9)+')';
+      bill.style.visibility = gone>=1 ? 'hidden' : 'visible';
     }
   }, {passive:true});
 
