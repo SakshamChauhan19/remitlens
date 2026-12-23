@@ -59,4 +59,4 @@ Saksham Chauhan — first-year B.Tech CSE (AI & ML), Mirai School of Technology.
 
 ## License
 
-MIT License — © 2026 Saksham Chauhan. See [LICENSE](LICENSE).
+© 2026 Saksham Chauhan. All rights reserved. No copying, modification or commercial use without prior written permission. See [LICENSE](LICENSE).
