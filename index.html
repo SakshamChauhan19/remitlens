@@ -17,9 +17,9 @@
   body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(1200px 800px at 50% 38%,#0d3272 0%,#071f4d 45%,var(--bg) 100%);color:var(--ink);overflow-x:hidden}
   a{color:var(--blue);text-decoration:none;font-weight:650}
   #galaxy{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-  /* $100 note across the top half, behind the $ sign and the name */
-  .billbg{position:fixed;top:64px;left:50%;transform:translateX(-50%);width:min(1120px,96vw);height:52vh;z-index:0;pointer-events:none;
-    background:url('https://upload.wikimedia.org/wikipedia/commons/7/7b/Obverse_of_the_series_2009_%24100_Federal_Reserve_Note.jpg') center top/contain no-repeat;
+  /* One-dollar note in the background, behind the centre $ sign and the name */
+  .billbg{position:fixed;top:50%;left:50%;transform:translate(-50%,-56%);width:min(1140px,97vw);height:64vh;z-index:0;pointer-events:none;
+    background:url('https://upload.wikimedia.org/wikipedia/commons/2/23/US_one_dollar_bill%2C_obverse%2C_series_2009.jpg') center top/contain no-repeat;
     opacity:.52;filter:saturate(.75) brightness(.72) contrast(1.05);
     -webkit-mask-image:radial-gradient(ellipse 72% 88% at 50% 42%,#000 55%,transparent 98%);
             mask-image:radial-gradient(ellipse 72% 88% at 50% 42%,#000 55%,transparent 98%);
