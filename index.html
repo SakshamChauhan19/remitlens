@@ -16,7 +16,15 @@
   html{scroll-behavior:smooth}
   body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(1200px 800px at 50% 38%,#0d3272 0%,#071f4d 45%,var(--bg) 100%);color:var(--ink);overflow-x:hidden}
   a{color:var(--blue);text-decoration:none;font-weight:650}
-  #galaxy{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  #galaxy{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+  /* $100 note across the top half, behind the $ sign and the name */
+  .billbg{position:fixed;top:64px;left:50%;transform:translateX(-50%);width:min(1120px,96vw);height:52vh;z-index:0;pointer-events:none;
+    background:url('https://upload.wikimedia.org/wikipedia/commons/7/7b/Obverse_of_the_series_2009_%24100_Federal_Reserve_Note.jpg') center top/contain no-repeat;
+    opacity:.52;filter:saturate(.75) brightness(.72) contrast(1.05);
+    -webkit-mask-image:radial-gradient(ellipse 72% 88% at 50% 42%,#000 55%,transparent 98%);
+            mask-image:radial-gradient(ellipse 72% 88% at 50% 42%,#000 55%,transparent 98%);
+    animation:billIn 3.2s ease both}
+  @keyframes billIn{from{opacity:0}to{opacity:.52}}
   .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(1,6,24,.55) 100%)}
   header,main,footer{position:relative;z-index:2}
   .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
@@ -117,6 +125,7 @@
 </style>
 </head>
 <body>
+<div class="billbg" aria-hidden="true"></div>
 <canvas id="galaxy" aria-hidden="true"></canvas>
 <div class="vignette" aria-hidden="true"></div>
 <button class="replay" id="replayBtn" title="Replay galaxy animation" aria-label="Replay galaxy animation">↻</button>
@@ -547,6 +556,8 @@
   window.addEventListener('scroll', ()=>{
     scrollDim = clamp01(window.scrollY/(window.innerHeight*0.9));
     disperseTarget = clamp01(window.scrollY/(window.innerHeight*0.85));
+    const bill=document.querySelector('.billbg');
+    if(bill) bill.style.opacity = String(0.52*(1-disperseTarget));
   }, {passive:true});
 
   window.addEventListener('resize', build);
