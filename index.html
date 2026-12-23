@@ -42,7 +42,7 @@
   /* ---------- Astra-style hero ---------- */
   .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:110px 0 70px}
   .hero-names{position:absolute;top:50%;left:0;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:.28em;width:100%;pointer-events:none;text-align:center;z-index:3}
-  .hero-names .word{font-size:clamp(54px,9.5vw,132px);font-weight:560;letter-spacing:-.035em;line-height:1;color:#fff;text-shadow:0 4px 34px rgba(0,0,0,.85),0 0 26px rgba(140,195,255,.35)}
+  .hero-names .word{font-size:clamp(66px,11.5vw,158px);font-weight:560;letter-spacing:-.035em;line-height:1;color:#fff;text-shadow:0 4px 34px rgba(0,0,0,.85),0 0 26px rgba(140,195,255,.35)}
   /* Slow reveal of the name over the dollar sign */
   .hero-names .word.left{animation:fromLeft 6s cubic-bezier(.16,.84,.24,1) .7s both}
   .hero-names .word.right{animation:fromRight 6s cubic-bezier(.16,.84,.24,1) .7s both}
@@ -115,7 +115,7 @@
     .navlinks{display:none}
     .two{grid-template-columns:1fr}
     .prow{flex-direction:column}
-    .hero-names .word{font-size:clamp(42px,13vw,68px)}
+    .hero-names .word{font-size:clamp(50px,15vw,82px)}
     #waitlistCard{grid-template-columns:1fr !important}
   }
   @media (prefers-reduced-motion: reduce){
@@ -425,7 +425,7 @@
     unit = Math.min(H*0.40, W*0.30);       // $ height = 2.4 * unit
 
     const mobile = W < 720;
-    const COUNT = reduced ? 700 : (mobile ? 1200 : 2100);
+    const COUNT = reduced ? 900 : (mobile ? 1800 : 3400);
     particles = [];
     for(let i=0;i<COUNT;i++){
       const target = dollarPoint();
@@ -573,7 +573,10 @@
     scrollDim = clamp01(window.scrollY/(window.innerHeight*0.9));
     disperseTarget = clamp01(window.scrollY/(window.innerHeight*0.85));
     const bill=document.querySelector('.billbg');
-    if(bill) bill.style.opacity = String(0.52*(1-disperseTarget));
+    if(bill){
+      bill.style.opacity = String(0.52*(1-disperseTarget));
+      bill.style.transform = 'translate(-50%,-56%) scale('+(1+disperseTarget*0.45)+')';
+    }
   }, {passive:true});
 
   window.addEventListener('resize', build);
