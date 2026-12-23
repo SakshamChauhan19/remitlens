@@ -56,3 +56,7 @@ Comparison, calculation, document tracking and redirection do not require an RBI
 ## Built by
 
 Saksham Chauhan — first-year B.Tech CSE (AI & ML), Mirai School of Technology.
+
+## License
+
+MIT License — © 2026 Saksham Chauhan. See [LICENSE](LICENSE).
