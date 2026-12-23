@@ -7,20 +7,20 @@
 <meta name="description" content="RemitLens shows Indian freelancers the true cost of receiving foreign payments: fee + hidden exchange-rate margin + documents.">
 <style>
   :root{
-    --bg:#01040a; --bg2:#02070d; --ink:#f5f8ff; --muted:#a9bdd6;
+    --bg:#020d26; --bg2:#051a42; --ink:#f5f8ff; --muted:#a9bdd6;
     --blue:#7fc7ff; --blue2:#2f7bff; --line:rgba(150,190,255,.18);
-    --card:rgba(8,18,36,.72); --card2:rgba(10,24,48,.82);
+    --card:rgba(6,24,58,.72); --card2:rgba(8,32,74,.82);
     --radius:22px; --shadow:0 24px 70px rgba(0,0,0,.55);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(1200px 800px at 50% 38%,#061a36 0%,var(--bg2) 45%,var(--bg) 100%);color:var(--ink);overflow-x:hidden}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(1200px 800px at 50% 38%,#0d3272 0%,#071f4d 45%,var(--bg) 100%);color:var(--ink);overflow-x:hidden}
   a{color:var(--blue);text-decoration:none;font-weight:650}
   #galaxy{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-  .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.55) 100%)}
+  .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(1,6,24,.55) 100%)}
   header,main,footer{position:relative;z-index:2}
   .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-  header{position:fixed;top:0;left:0;right:0;z-index:20;background:linear-gradient(180deg,rgba(1,4,10,.82),rgba(1,4,10,0));backdrop-filter:blur(6px)}
+  header{position:fixed;top:0;left:0;right:0;z-index:20;background:linear-gradient(180deg,rgba(2,13,38,.85),rgba(2,13,38,0));backdrop-filter:blur(6px)}
   .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
   .logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:20px;letter-spacing:-.02em;color:#fff}
   .mark{width:34px;height:34px;border-radius:50%;border:1px solid rgba(160,205,255,.7);display:grid;place-items:center;color:#dcecff;box-shadow:0 0 22px rgba(90,160,255,.55),inset 0 0 12px rgba(90,160,255,.35);font-size:16px}
@@ -67,7 +67,7 @@
   .result-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
   .best{background:linear-gradient(135deg,rgba(35,95,200,.35),rgba(10,30,70,.55));border:1px solid rgba(150,200,255,.4);border-radius:16px;padding:16px;margin:16px 0;line-height:1.55}
   .provider{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;background:rgba(5,14,30,.68)}
-  .provider.top{border-color:rgba(170,215,255,.75);box-shadow:0 0 0 1px rgba(140,200,255,.35),0 0 30px rgba(80,150,255,.22)}
+  .provider.top{border-color:rgba(80,160,255,.75);box-shadow:0 0 0 1px rgba(140,200,255,.35),0 0 30px rgba(80,150,255,.22)}
   .prow{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
   .pname{font-weight:850;font-size:17px;color:#fff}
   .tag{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:999px;background:rgba(70,140,255,.25);color:#cfe6ff;margin-left:7px;vertical-align:2px}
@@ -305,17 +305,16 @@
   let start = performance.now();
   let rotOffset=0, tiltOffset=0, dragging=false, lastX=0, lastY=0;
   let scrollDim=0, disperse=0, disperseTarget=0;
-  const DOLLAR_BRIGHTNESS = 0.52;  // $ sign brightness (1 = full)
+  const DOLLAR_BRIGHTNESS = 0.72;  // $ sign brightness (1 = full)
 
-  // Astra palette: white + icy blue, with ~17% warm peach/orange stars
+  // RemitLens palette: blue dollar sign on navy — our own identity
   function pickColor(r){
-    if(r<0.34) return '#ffffff';
-    if(r<0.55) return '#eaf4ff';
-    if(r<0.72) return '#cfe8ff';
-    if(r<0.83) return '#8fc4ff';
-    if(r<0.90) return '#ffd9b0';
-    if(r<0.96) return '#ffb37a';
-    return '#ff8c4a';
+    if(r<0.22) return '#a8dcff';
+    if(r<0.45) return '#7fc7ff';
+    if(r<0.68) return '#4da3ff';
+    if(r<0.85) return '#2f7bff';
+    if(r<0.94) return '#38e1ff';
+    return '#1e5eff';
   }
   let seed = 987654321;
   function rand(){ seed = (seed*1664525 + 1013904223) >>> 0; return seed/4294967296; }
@@ -409,9 +408,9 @@
     // soft bloom behind the $ centre
     const coreR = Math.min(W,H)*0.36*scale;
     const glow = ctx.createRadialGradient(cx,cy,0,cx,cy,coreR);
-    glow.addColorStop(0,'rgba(235,246,255,'+(0.34*gather*coreDim*DOLLAR_BRIGHTNESS)+')');
-    glow.addColorStop(0.3,'rgba(170,215,255,'+(0.16*gather*coreDim*DOLLAR_BRIGHTNESS)+')');
-    glow.addColorStop(0.65,'rgba(100,165,255,'+(0.06*gather*coreDim*DOLLAR_BRIGHTNESS)+')');
+    glow.addColorStop(0,'rgba(140,200,255,'+(0.34*gather*coreDim*DOLLAR_BRIGHTNESS)+')');
+    glow.addColorStop(0.3,'rgba(80,160,255,'+(0.16*gather*coreDim*DOLLAR_BRIGHTNESS)+')');
+    glow.addColorStop(0.65,'rgba(40,110,255,'+(0.06*gather*coreDim*DOLLAR_BRIGHTNESS)+')');
     glow.addColorStop(1,'rgba(0,0,0,0)');
     ctx.fillStyle = glow;
     ctx.fillRect(cx-coreR,cy-coreR,coreR*2,coreR*2);
